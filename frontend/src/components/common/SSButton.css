@@ -1,0 +1,71 @@
+.custom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  gap: 8px;
+  line-height: 1;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.custom-button-icon {
+  font-size: 16px;
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(90, 90, 90, 0.35));
+}
+
+
+
+.custom-button--solid span {
+  text-shadow: 1px 1px 2px rgba(31, 30, 30, 0.64);
+}
+
+.custom-button--outline span {
+  text-shadow: 0 1px 2px rgba(110, 110, 110, 0.35);
+}
+
+/* Variante sólida */
+.custom-button--solid {
+  background: #30e61fea;
+  color: #eeeeeef2;
+  border: 2px solid #30e61fea;
+}
+
+.custom-button--solid:hover {
+  transform: scale(1.05);
+
+}
+
+/* Variante outline */
+.custom-button--outline {
+  background: #f4f4f5;
+  color: #4b9b46;
+  border: 2px solid #4b9b46;
+}
+
+.custom-button--outline:hover {
+  transform: scale(1.05);
+}
+
+.custom-button--danger span {
+  text-shadow: 1px 1px 2px rgba(31, 30, 30, 0.64);
+}
+
+/* Variante danger (alerta) */
+.custom-button--danger {
+  background: #e61f1fea; /* Rojo intenso similar al tono de tu verde */
+  color: #eeeeeef2;
+  border: 2px solid #e61f1fea;
+}
+
+.custom-button--danger:hover {
+  transform: scale(1.05);
+  background: #cf1a1aea; /* Un rojo ligeramente más oscuro al pasar el mouse */
+  border-color: #cf1a1aea;
+}

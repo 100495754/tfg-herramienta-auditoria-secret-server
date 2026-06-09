@@ -1,0 +1,52 @@
+
+.status-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+  color: #a1a1aa; 
+  font-size: 14px;
+}
+
+.status-metric__icon {
+  font-size: 18px;
+  color: #a1a1aa;
+}
+
+.status-metric__label {
+  font-weight: 500;
+}
+
+.status-metric__value {
+  color: #fff; 
+  font-weight: 600;
+}
+
+
+.status-metric__progress-bar-container {
+  width: 100px; 
+  height: 6px;
+  background-color: #3f3f46; 
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.status-metric__progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease; 
+}
+
+
+.status-metric__count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background-color: #27272a; 
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  font-size: 12px;
+  padding: 0 6px;
+}

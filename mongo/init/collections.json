@@ -1,0 +1,12 @@
+[
+  "events",
+  "alerts",
+  "settings",
+  "dynamic_rules",
+  "api_cache",
+  "users",
+  "rules_stats",
+  "frequency_access",
+  "whitelist",
+  "blacklist"
+]

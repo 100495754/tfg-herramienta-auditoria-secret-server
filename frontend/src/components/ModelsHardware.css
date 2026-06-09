@@ -1,0 +1,26 @@
+.system-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 32px; 
+  background-color: #1a1a24; 
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid #27272a; 
+}
+
+.models{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.system-status-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0px; 
+}
+
+.system-status-wrapper__title h3{
+    margin-bottom: 5px;
+    margin-top: 0px;
+}

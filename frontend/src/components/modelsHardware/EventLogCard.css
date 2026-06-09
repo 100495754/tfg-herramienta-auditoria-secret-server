@@ -1,0 +1,62 @@
+.event-log-card {
+  width: 100%;
+  min-height: 180px;
+  background: #1a1a24;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  color: #f3f4f6;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+}
+
+.event-log-card__title {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #f4f4f5;
+}
+
+.event-log-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-log-card__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #d4d8e1;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.event-log-card__timestamp {
+  color: #b7bfce;
+  flex-shrink: 0;
+}
+
+.event-log-card__message {
+  color: #dfe4ee;
+}
+
+.event-log-card__line--warning .event-log-card__message {
+  color: #f5c46b;
+}
+
+.event-log-card__line--error .event-log-card__message {
+  color: #ff7a7a;
+}
+
+.event-log-card__line--success .event-log-card__message {
+  color: #7ee787;
+}
+
+.event-log-card__empty {
+  margin: 0;
+  color: #9aa3b2;
+  font-size: 14px;
+}

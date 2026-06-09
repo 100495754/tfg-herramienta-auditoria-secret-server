@@ -1,0 +1,114 @@
+/* Contenedor principal del Navbar */
+
+.navbar-izq h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Contenedor de las herramientas a la derecha */
+.navbar-der {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+}
+
+/* --- BOTON NOTIFICACIONES --- */
+.notificaciones-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: #1b2230;
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.notificaciones-btn:hover {
+  background: #232c3d;
+  transform: translateY(-1px);
+}
+
+.notificaciones-icono {
+  font-size: 20px;
+}
+
+.notificaciones-badge {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px #1b2230;
+}
+
+
+/* ---  ELEMENTOS INYECTABLES --- */
+
+/* Buscador */
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a24; 
+  border-radius: 6px;
+  padding: 8px 12px;
+  gap: 8px;
+  color: #a1a1aa;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  width: 200px;
+}
+
+
+/* --- ESTILOS DEL AVATAR --- */
+.avatar-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatar-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  border-radius: 50%;
+}
+
+.avatar-contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.estado-online {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #2dd839;
+  border: 2px solid #000000;
+  border-radius: 50%;
+}

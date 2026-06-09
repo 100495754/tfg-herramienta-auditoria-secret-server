@@ -1,0 +1,69 @@
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Separación entre botones */
+}
+
+/* GENERAL */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  color: #f1f1f1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 4px;
+  width: 100%;
+  background: transparent;
+  border: none;
+}
+
+/* Ajustes del texto dentro del botón */
+.card p {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card .icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* HOVER BOTONES */
+.card:hover {
+  background-color: #2dd839;
+  color: #0f0f0f; 
+}
+/* el icono cambia a morado */
+.card:hover .icon {
+  color: #4c1d95; 
+}
+
+.titulo-con-icono {
+  display: flex; 
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px 0;
+}
+
+
+
+.titulo-con-icono h2 {
+  font-size: 30px;
+  color: #2dd839;
+}
+
+.icono-candado-img {
+  width: 48px; 
+  height: 48px;
+  object-fit: contain; 
+}

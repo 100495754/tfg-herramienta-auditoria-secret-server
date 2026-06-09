@@ -1,0 +1,290 @@
+/* ── Page ──────────────────────────────────────────────────────────── */
+.settings-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* ── Card ──────────────────────────────────────────────────────────── */
+.settings-card {
+  background: #1a1a24;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 420px;
+  height: auto;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.card-header > div {
+  min-width: 0;
+}
+
+.card-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.card-subtitle {
+  color: #71717a;
+  font-size: 15px;
+  margin: 6px 0 20px;
+  line-height: 1.45;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Form ──────────────────────────────────────────────────────────── */
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-label {
+  color: #e4e4e7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-input {
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #e4e4e7;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: #6366f1;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form-select {
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #e4e4e7;
+  padding: 10px 36px 10px 14px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  appearance: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-select:focus {
+  border-color: #6366f1;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #71717a;
+  pointer-events: none;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────── */
+.badge {
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge--blue {
+  background: #1d4ed8;
+}
+
+.badge--teal {
+  background: #0f766e;
+}
+
+.badge--green {
+  background: #16a34a;
+}
+
+.badge--gray {
+  background: #52525b;
+}
+
+.badge--purple {
+  background: #7c3aed;
+}
+
+.badge--orange {
+  background: #ea580c;
+}
+
+/* ── Shared tables ─────────────────────────────────────────────────── */
+.settings-table {
+  width: 100%;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.settings-table__head,
+.settings-table__row {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #27272a;
+}
+
+.settings-table__head {
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+
+.settings-table__head span {
+  color: #a1a1aa;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.settings-table__row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.settings-table__empty {
+  padding: 18px 0;
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+/* Tabla users: 4 columnas */
+.settings-table--users .settings-table__head,
+.settings-table--users .settings-table__row {
+  grid-template-columns: minmax(120px, 1.2fr) minmax(160px, 1.6fr) minmax(90px, 0.9fr) minmax(90px, 0.8fr);
+}
+
+/* Tabla whitelist/blacklist: 5 columnas */
+.settings-table--security .settings-table__head,
+.settings-table--security .settings-table__row {
+  grid-template-columns:
+    minmax(140px, 1.3fr)
+    minmax(90px, 0.8fr)
+    minmax(180px, 2fr)
+    minmax(120px, 1fr)
+    minmax(90px, 0.8fr);
+}
+
+.table-name {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.table-email {
+  color: #71717a;
+  font-size: 14px;
+}
+
+/* ── Error message ─────────────────────────────────────────────────── */
+.settings-error {
+  margin-bottom: 12px;
+  color: #f87171;
+  font-size: 13px;
+}
+
+/* ── Retention ─────────────────────────────────────────────────────── */
+.retention-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ── Danger Box ────────────────────────────────────────────────────── */
+.danger-box {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+
+.danger-title {
+  color: #f87171;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.danger-text {
+  color: #a1a1aa;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .settings-page {
+    padding: 16px;
+  }
+
+  .settings-card {
+    padding: 18px;
+  }
+
+  .form-row,
+  .retention-row {
+    grid-template-columns: 1fr;
+  }
+
+  .card-actions {
+    justify-content: flex-start;
+  }
+}

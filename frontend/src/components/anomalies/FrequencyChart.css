@@ -1,0 +1,25 @@
+.chart-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 300px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+}
+
+.chart-title {
+  margin: 0 0 14px 0;
+  color: #f3f4f6;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 220px;
+  overflow: hidden;
+}

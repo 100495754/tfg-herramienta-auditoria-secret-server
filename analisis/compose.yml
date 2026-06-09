@@ -1,0 +1,16 @@
+services:
+  analysis-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tfg-analysis-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: python analysisEngine.py
+    networks:
+      - tfg-net
+
+networks:
+  tfg-net:
+    external: true

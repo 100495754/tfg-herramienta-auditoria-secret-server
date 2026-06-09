@@ -1,0 +1,19 @@
+services:
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tfg-collector
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5141:5141"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - tfg-net
+
+networks:
+  tfg-net:
+    external: true

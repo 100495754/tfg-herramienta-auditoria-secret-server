@@ -1,0 +1,14 @@
+FROM node:20-slim
+
+WORKDIR /app
+
+# Instalar dependencias primero (cacheado si no cambia package.json)
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# El código fuente se monta como volumen en compose, no se copia aquí
+# para que el HMR (hot module replacement) funcione
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

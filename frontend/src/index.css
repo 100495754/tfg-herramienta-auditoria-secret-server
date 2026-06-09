@@ -1,0 +1,17 @@
+/* index.css - Limpio y reseteado */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1a1a1a; /* El color de fondo general más oscuro */
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden; /* Evita scrolls dobles */
+  color: rgba(255, 255, 255, 0.87);
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}

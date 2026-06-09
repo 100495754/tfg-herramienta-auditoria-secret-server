@@ -1,0 +1,145 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: tfg-mongo
+    restart: unless-stopped
+    env_file:
+      - ./mongo/.env
+    ports:
+      - "${MONGO_HOST_PORT:-27018}:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet -u $$MONGO_INITDB_ROOT_USERNAME -p $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\""
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - tfg-net
+
+  api-worker:
+    build:
+      context: ./api_worker
+    container_name: tfg-api-worker
+    restart: unless-stopped
+    env_file:
+      - ./api_worker/.env
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "${WORKER_RPC_PORT:-9200}:9200"
+    networks:
+      - tfg-net
+
+  audit-api:
+    build:
+      context: ./api-module
+      dockerfile: Dockerfile
+    container_name: tfg-audit-api
+    restart: unless-stopped
+    env_file:
+      - ./api-module/.env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      api-worker:
+        condition: service_started
+    ports:
+      - "${API_PORT:-8080}:8000"
+    networks:
+      - tfg-net
+
+  analysis-worker:
+    build:
+      context: ./analisis
+      dockerfile: Dockerfile
+    container_name: tfg-analysis-worker
+    restart: unless-stopped
+    env_file:
+      - ./analisis/.env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      api-worker:
+        condition: service_started
+    ports:
+      - "${ANALYSIS_TCP_PORT:-9000}:9000"
+    volumes:
+      - ./analisis/models:/app/models
+      - ./datasets:/app/datasets:ro
+    command: python analysisEngine.py
+    networks:
+      - tfg-net
+
+  collector:
+    build:
+      context: ./recolector
+      dockerfile: Dockerfile
+    container_name: tfg-collector
+    restart: unless-stopped
+    env_file:
+      - ./recolector/.env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      analysis-worker:
+        condition: service_started
+    ports:
+      - "${COLLECTOR_LISTEN_PORT:-5141}:5141"
+    networks:
+      - tfg-net
+
+  # ─────────────────────────────────────────────
+  # Frontend — modo desarrollo (HMR activo)
+  # Uso: docker compose --profile dev up
+  # ─────────────────────────────────────────────
+  frontend-dev:
+    profiles: ["dev"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: tfg-frontend-dev
+    restart: unless-stopped
+    env_file:
+      - ./frontend/.env.dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - audit-api
+    networks:
+      - tfg-net
+
+  # ─────────────────────────────────────────────
+  # Frontend — build estático para GitHub Pages
+  # Sirve localmente con nginx para previsualizar
+  # Uso: docker compose --profile ghpages up
+  # ─────────────────────────────────────────────
+  frontend-ghpages:
+    profiles: ["ghpages"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.ghpages
+      args:
+        VITE_API_URL: ${GHPAGES_API_URL:-https://TU-BACKEND-URL-AQUI}
+        VITE_BASE_URL: ${GHPAGES_BASE_URL:-/TFG-Auditoria/}
+    container_name: tfg-frontend-ghpages
+    restart: unless-stopped
+    ports:
+      - "4173:80"
+
+volumes:
+  mongo_data:
+
+networks:
+  tfg-net:
+    driver: bridge

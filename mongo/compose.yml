@@ -1,0 +1,20 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: tfg-mongo
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${MONGO_HOST_PORT}:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongo_data:

@@ -1,0 +1,17 @@
+# Forzar LF en scripts de shell y código fuente (evita CRLF en Windows)
+*.sh text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.jsx text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+
+# Texto normal: normalizar a LF en el repo, checkout según OS
+* text=auto
+
+# Archivos binarios: no tocar line endings
+*.jsonl binary
+*.png binary
+*.jpg binary
+*.ico binary

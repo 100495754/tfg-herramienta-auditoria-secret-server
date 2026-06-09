@@ -1,0 +1,11 @@
+/* Contenedor que agrupa ambas gráficas */
+
+
+/* Estilo base para las tarjetas oscuras de las gráficas */
+.chart-card {
+  background-color: #1a1a24; /* El mismo fondo oscuro de tus otras tarjetas */
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #2a2a35;
+  height: 350px; 
+}

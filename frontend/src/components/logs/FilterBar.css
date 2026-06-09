@@ -1,0 +1,95 @@
+.filter-bar {
+  width: 100%;
+}
+
+.filter-bar__row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-search {
+  width: 280px;
+  min-width: 220px;
+  flex: 1.6;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #05070b;
+  border: 1px solid #1b2230;
+  border-radius: 8px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.filter-search__icon {
+  color: #8b93a7;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.filter-search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e5e7eb;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.filter-search input::placeholder {
+  color: #8b93a7;
+}
+
+.filter-btn,
+.filter-advanced-btn {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #05070b;
+  border: 1px solid #1b2230;
+  color: #d1d5db;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.filter-btn__icon,
+.filter-advanced-btn__icon {
+  color: #9ca3af;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.filter-btn--wide {
+  flex: 1.15;
+}
+
+.filter-bar__bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.filter-bar__bottom .filter-btn,
+.filter-bar__bottom .filter-advanced-btn {
+  flex: 0 1 auto;
+}

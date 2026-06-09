@@ -1,0 +1,65 @@
+/* --- CONTENEDOR PRINCIPAL DE LA TARJETA --- */
+.mainblock-container {
+  background-color: #1a1a24; /* Fondo gris oscuro de las tarjetas */
+  border-radius: 12px; /* Bordes redondeados */
+  padding: 20px 24px; /* Espaciado interno generoso */
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Separación entre la fila de arriba y la de abajo */
+  border: 1px solid #2a2a35; /* Un borde súper sutil para dar relieve */
+  min-width: 250px; /* Ancho mínimo para que no se aplasten */
+}
+
+/* --- FILA SUPERIOR (Título e Icono) --- */
+.mainblock-header {
+  display: flex;
+  justify-content: space-between; /* Título a la izq, icono a la der */
+  align-items: center;
+}
+
+.mainblock-title {
+  margin: 0;
+  color: #2dd839; /* El verde vibrante de tu diseño */
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mainblock-icon {
+  color: #a855f7; /* El morado del candado */
+  font-size: 20px;
+}
+
+/* --- FILA INFERIOR (Número grande y texto) --- */
+.mainblock-body {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Separación entre el número y el texto pequeño */
+}
+
+.mainblock-content {
+  margin: 0;
+  font-size: 32px; /* El número gigante */
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Contenedor para el texto "+12% vs last week" y la flecha */
+.mainblock-comparativa-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mainblock-comparativa {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e4e4e7; /* Texto en gris claro */
+  line-height: 1.2;
+  max-width: 80px; /* TRUCO: Forzamos el salto de línea como en tu imagen */
+}
+
+.comparativa-icon {
+  color: #a1a1aa; /* Flecha gris oscurito */
+  font-size: 16px;
+}

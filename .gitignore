@@ -1,0 +1,28 @@
+# --- RUST ---
+# Ignorar la carpeta de compilación
+target/
+**/*.rs.bk
+
+# --- PYTHON ---
+# Ignorar archivos compilados y entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# --- NODE / JAVASCRIPT ---
+# Ignorar las dependencias descargadas
+node_modules/
+dist/
+build/
+
+# --- GENERAL & SEGURIDAD ---
+# NUNCA subir claves ni variables de entorno
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+code.zip
